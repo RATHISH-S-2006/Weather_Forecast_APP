@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-weather="clear-day">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyCast – Weather Forecast</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Decorative sky layers: hidden from assistive tech -->
+<div class="sky" aria-hidden="true">
+  <div class="sun"></div>
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <canvas id="fx"></canvas>
+</div>
+
+<header class="nav glass">
+  <a class="logo" href="./" aria-label="SkyCast home"><span aria-hidden="true">⛅</span><b>SkyCast</b></a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search a city…" aria-label="Search for a city" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg">
+    <ul id="sugg" role="listbox" hidden></ul>
+  </div>
+  <button id="geo" class="ico" aria-label="Use my current location" title="My location">📍</button>
+  <button id="theme" class="ico" aria-label="Toggle dark and light mode" title="Theme">🌙</button>
+  <button id="gear" class="ico" aria-label="Open settings" title="Settings">⚙️</button>
+</header>
+
+<div id="toast" role="alert" hidden></div>
+
+<main id="app" class="loading">
+  <section class="glass hero" aria-labelledby="city">
+    <div>
+      <p class="meta"><span id="date"></span> · <span id="clock"></span></p>
+      <h1 id="city">—</h1>
+      <div class="temp"><span id="temp">--</span><button id="unit" class="unit" aria-label="Switch between Celsius and Fahrenheit">°C</button></div>
+      <p id="desc" class="desc"></p>
+      <p class="meta">Feels like <b id="feels"></b> · High <b id="hi"></b> · Low <b id="lo"></b></p>
+      <p class="meta">Sunrise <b id="rise"></b> · Sunset <b id="set"></b> · Updated <b id="upd"></b></p>
+      <button id="fav" class="pill" aria-pressed="false">☆ Save city</button>
+    </div>
+    <div id="icon" class="big-icon" role="img"></div>
+  </section>
+
+  <div id="alerts"></div>
+  <section id="stats" class="grid" aria-label="Weather statistics"></section>
+
+  <section class="glass" aria-labelledby="h-h">
+    <div class="head"><h2 id="h-h">Next 24 hours</h2>
+      <div><button class="ico sm" data-s="-1" aria-label="Scroll hourly forecast back">‹</button><button class="ico sm" data-s="1" aria-label="Scroll hourly forecast forward">›</button></div>
+    </div>
+    <div id="hourly" class="hourly" tabindex="0" aria-label="Hourly forecast"></div>
+  </section>
+
+  <section class="glass" aria-labelledby="h-d"><h2 id="h-d">7-day forecast</h2><div id="daily"></div></section>
+  <section id="insights" class="grid" aria-label="Weather insights"></section>
+  <section class="glass" aria-labelledby="h-f"><h2 id="h-f">Saved cities</h2><div id="favs" class="favs"></div></section>
+</main>
+
+<dialog id="settings" aria-labelledby="h-s">
+  <form method="dialog">
+    <h2 id="h-s">Settings</h2>
+    <label>Temperature unit
+      <select id="s-unit"><option value="C">Celsius (°C)</option><option value="F">Fahrenheit (°F)</option></select>
+    </label>
+    <label class="chk"><input type="checkbox" id="s-fx"> Animated rain &amp; snow</label>
+    <button type="button" id="s-clear" class="pill">Remove all saved cities</button>
+    <button class="pill solid">Done</button>
+  </form>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>
